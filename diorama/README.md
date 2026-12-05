@@ -53,3 +53,17 @@ The actor owns path movement and its role identifier. The `Appearance` child han
 Use `diorama.bind_state(shared_state)` to attach a shared `StreetDioramaState`. Its `changed` signal currently updates one value, `walking_rate`. A rate of zero pauses pedestrian movement, and a rate of one restores normal speed. The default resource belongs to each diorama instance. A future world controller can hold the shared state and decide when to update it or inject an event.
 
 Call `diorama.add_event(event_scene, Vector2(879, 687))` after the diorama is ready to place a PackedScene at the crossing. Use a Node2D root to receive the stage position before the event starts. The call returns the instance for handling its lifetime, and `event_added` informs listeners after the scene enters the tree. Event content that needs to pass in front of and behind pedestrians can place its ground-level entities in `Stage/Depth` and keep its presentation in `Stage/Events`.
+
+
+## Expanded canvas (1920 × 1200)
+
+The diorama's SubViewport and logical project viewport are now **1920 × 1200** (still 16:10). The original **1440 × 900** street composition is **not scaled or rebuilt**: it is centered by setting `Frame/Stage.position` to `(240, 150)`. This creates **240 px of free space on each side and 150 px above and below** the original scene.
+
+- `Frame/ExpansionBackground` provides a plain neutral color in the unused areas. It is deliberately blank so new buildings, pedestrians, signs and photos can be added later.
+- `Frame/PhotoBackdrop` is an optional, initially empty `TextureRect` covering the **entire 1920 × 1200** canvas. Drop a photo texture into its **Texture** field in the Inspector. It displays *behind* the existing illustration, which still covers the original central region. You can change its **Stretch Mode** to adjust how the photo fits.
+- Existing `Stage/Sky`, `Stage/Street`, `Stage/Buildings`, `Stage/Routes`, `Stage/Depth`, `Stage/Events` and `Stage/Finish` all keep their original **local coordinates** and behaviors. Existing street textures and character appearances still use the same theme resource.
+- To add objects in the new side space, put them under the relevant `Stage` layer and use local X positions **-240…0** (left) or **1440…1680** (right). The new top and bottom bands use local Y **-150…0** and **900…1050**. The complete visible `Stage` local bounds are `(-240, -150)` to `(1680, 1050)`.
+- The original walking routes are unchanged, so existing pedestrians do **not** automatically enter the new blank areas. Add or extend `Path2D` routes when you're ready to populate the expansion.
+- The optional photo layer is deliberately independent from the existing illustrated skyline theme. To replace the *central* skyline itself, keep using `StreetDioramaTheme.skyline` as before.
+
+The runtime window override remains at **1152 × 720**, so the enlarged logical image scales to fit a normal desktop window without changing its aspect ratio.

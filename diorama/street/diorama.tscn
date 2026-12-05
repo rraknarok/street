@@ -258,10 +258,24 @@ stretch_mode = 5
 handle_input_locally = false
 gui_disable_input = true
 canvas_item_default_texture_filter = 1
-size = Vector2i(1440, 900)
+size = Vector2i(1920, 1200)
 render_target_update_mode = 4
 
+[node name="ExpansionBackground" type="ColorRect" parent="Frame"]
+offset_right = 1920.0
+offset_bottom = 1200.0
+mouse_filter = 2
+color = Color(0.24, 0.26, 0.26, 1)
+
+[node name="PhotoBackdrop" type="TextureRect" parent="Frame"]
+offset_right = 1920.0
+offset_bottom = 1200.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Stage" type="Node2D" parent="Frame"]
+position = Vector2(240, 150)
 
 [node name="Sky" type="Node2D" parent="Frame/Stage"]
 script = ExtResource("sky")
