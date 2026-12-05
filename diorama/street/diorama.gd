@@ -6,12 +6,13 @@ signal event_added(instance: Node)
 
 @export var visual_theme: StreetDioramaTheme = preload("res://street/themes/mirador.tres")
 @export var state: StreetDioramaState = StreetDioramaState.new()
-@onready var _stage: Node2D = $Frame/Stage
-@onready var _actors: Node2D = $Frame/Stage/Depth/Pedestrians
+@onready var _stage: Node2D = $Frame/CoreFrame/Stage
+@onready var _actors: Node2D = $Frame/CoreFrame/Stage/Depth/Pedestrians
 @onready var _events: Node2D = $Frame/Stage/Events
 
 
 func _ready() -> void:
+	$Frame/Stage/Core.texture = $Frame/CoreFrame.get_texture()
 	$Picture.texture = $Frame.get_texture()
 	apply_visual_theme(visual_theme)
 	bind_state(state)
@@ -28,7 +29,7 @@ func apply_visual_theme(next_theme: StreetDioramaTheme) -> void:
 		prop.set_visual_theme(visual_theme)
 	for actor in _actors.get_children():
 		actor.set_visual_theme(visual_theme)
-	_events.get_node("Overlay").texture = visual_theme.event_overlay
+	_stage.get_node("Overlay").texture = visual_theme.event_overlay
 	_stage.get_node("Finish").material.set_shader_parameter(&"strength", visual_theme.print_finish)
 
 

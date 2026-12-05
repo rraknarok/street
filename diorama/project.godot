@@ -20,9 +20,9 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1200
-window/size/window_width_override=1152
+window/size/viewport_width=6192
+window/size/viewport_height=4128
+window/size/window_width_override=1080
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 

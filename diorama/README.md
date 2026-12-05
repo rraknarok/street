@@ -19,13 +19,22 @@ To embed the diorama in another Godot project, copy the `street/` directory to `
 
 | Layer | Responsibility |
 | --- | --- |
-| `Picture` and `Frame` | A 1440 × 900 SubViewport renders the entire stage. The TextureRect scales the image proportionally, so the stage keeps the same world bounds at any window size. Positions below are in stage pixels. |
-| `Stage/Sky` | Static sky, hills and distant skyline. |
-| `Stage/Street` and `Stage/Buildings` | Pavement, curbs, markings and 15 facade instances. The `Buildings` node holds the editable `StreetFacadeSpec` resources for layout, silhouettes and storefronts. |
-| `Stage/Routes` | Three closed Path2D curves. Sidewalk routes turn around beyond the frame. The crossing route links both sidewalks. |
-| `Stage/Depth` | Y-sorted groups for furniture, pedestrians and future vehicles. Place an entity’s origin at its contact with the ground. |
-| `Stage/Events` | Event scene container and optional art overlay. |
-| `Stage/Finish` | Adjustable print grain and edge shading. |
+| `Picture` and `Frame` | The outer SubViewport renders the full 6192 × 4128 canvas. The TextureRect fits the entire frame proportionally to the window. |
+| `Frame/Backdrop` | Optional image behind the core and any additions. |
+| `Frame/CoreFrame/Stage` | The original street renders in a 1440 × 900 SubViewport. In the outer frame, `Frame/Stage/Core` presents it at native size. |
+| Core `Sky`, `Street` and `Buildings` | Skyline, pavement and 15 facades. `Buildings` holds the editable `StreetFacadeSpec` layout resources. |
+| Core `Routes` and `Depth` | Three closed Path2D curves and Y-sorted groups for furniture, pedestrians and future vehicles. The original turnaround points remain outside the visible core. |
+| Core `Overlay` and `Finish` | Optional event art, adjustable print grain and edge shading, confined to the original street. |
+| `Frame/Expansion` | Empty Y-sorted container for new content anywhere on the larger canvas. |
+| `Frame/Stage/Events` | Event scenes positioned relative to the original street, with room to extend into the margins. |
+
+## Use the expanded canvas
+
+The canvas origin is its top-left corner. The core starts at `(2376, 2152)` and occupies `2376 ≤ x < 3816` and `2152 ≤ y < 3052`. There are 2376 pixels of empty space on each side, with 2152 above and 1076 below. The margins are transparent and appear dark in the standalone project.
+
+Place new buildings, props, pedestrians and their Path2D routes under `Frame/Expansion`, using canvas coordinates. For example, `(1188, 2602)` is in the left margin and `(5004, 2602)` is in the right margin. The core’s actors and routes still use their original local coordinates inside `Frame/CoreFrame`.
+
+To add your own building background, import the image, select `Frame/Backdrop` and assign its **Texture** in the Inspector. The image starts at the canvas origin at its native size. Use a 6192 × 4128 image to cover the canvas, or adjust the backdrop node’s position and scale to place smaller artwork. The opaque original street is drawn over the backdrop.
 
 ## Change the visual theme
 
@@ -44,7 +53,7 @@ Import external art as regular Godot textures or SpriteFrames. The following pat
 
 ## Extend the pedestrians
 
-Instance `street/actors/pedestrian.tscn` under `Stage/Depth/Pedestrians`. Set **Route** to a Path2D, adjust **Initial Progress** to stagger arrivals and set **Speed** in stage pixels per second. New routes should repeat their starting point at the end so the walker can wrap smoothly.
+Instance `street/actors/pedestrian.tscn` under `Frame/CoreFrame/Stage/Depth/Pedestrians` for the original street or under `Frame/Expansion` for the margins. Set **Route** to a Path2D in the same viewport, adjust **Initial Progress** to stagger arrivals and set **Speed** in pixels per second. New routes should repeat their starting point at the end so the walker can wrap smoothly.
 
 The actor owns path movement and its role identifier. The `Appearance` child handles procedural body parts or sprites. To add a role such as `journalist`, assign that role to the actor and add an entry of the same name in **Actor Looks**. Use a looping `walk` animation and optionally an `idle` animation. Keep frame sizes consistent with the feet centered at the bottom and the sprite facing right. The appearance scales frames to about 37 stage pixels before the instance’s own scale, flips them with travel direction and adjusts playback to walking speed.
 
@@ -52,18 +61,4 @@ The actor owns path movement and its role identifier. The `Appearance` child han
 
 Use `diorama.bind_state(shared_state)` to attach a shared `StreetDioramaState`. Its `changed` signal currently updates one value, `walking_rate`. A rate of zero pauses pedestrian movement, and a rate of one restores normal speed. The default resource belongs to each diorama instance. A future world controller can hold the shared state and decide when to update it or inject an event.
 
-Call `diorama.add_event(event_scene, Vector2(879, 687))` after the diorama is ready to place a PackedScene at the crossing. Use a Node2D root to receive the stage position before the event starts. The call returns the instance for handling its lifetime, and `event_added` informs listeners after the scene enters the tree. Event content that needs to pass in front of and behind pedestrians can place its ground-level entities in `Stage/Depth` and keep its presentation in `Stage/Events`.
-
-
-## Expanded canvas (1920 × 1200)
-
-The diorama's SubViewport and logical project viewport are now **1920 × 1200** (still 16:10). The original **1440 × 900** street composition is **not scaled or rebuilt**: it is centered by setting `Frame/Stage.position` to `(240, 150)`. This creates **240 px of free space on each side and 150 px above and below** the original scene.
-
-- `Frame/ExpansionBackground` provides a plain neutral color in the unused areas. It is deliberately blank so new buildings, pedestrians, signs and photos can be added later.
-- `Frame/PhotoBackdrop` is an optional, initially empty `TextureRect` covering the **entire 1920 × 1200** canvas. Drop a photo texture into its **Texture** field in the Inspector. It displays *behind* the existing illustration, which still covers the original central region. You can change its **Stretch Mode** to adjust how the photo fits.
-- Existing `Stage/Sky`, `Stage/Street`, `Stage/Buildings`, `Stage/Routes`, `Stage/Depth`, `Stage/Events` and `Stage/Finish` all keep their original **local coordinates** and behaviors. Existing street textures and character appearances still use the same theme resource.
-- To add objects in the new side space, put them under the relevant `Stage` layer and use local X positions **-240…0** (left) or **1440…1680** (right). The new top and bottom bands use local Y **-150…0** and **900…1050**. The complete visible `Stage` local bounds are `(-240, -150)` to `(1680, 1050)`.
-- The original walking routes are unchanged, so existing pedestrians do **not** automatically enter the new blank areas. Add or extend `Path2D` routes when you're ready to populate the expansion.
-- The optional photo layer is deliberately independent from the existing illustrated skyline theme. To replace the *central* skyline itself, keep using `StreetDioramaTheme.skyline` as before.
-
-The runtime window override remains at **1152 × 720**, so the enlarged logical image scales to fit a normal desktop window without changing its aspect ratio.
+Call `diorama.add_event(event_scene, Vector2(879, 687))` after the diorama is ready to place a PackedScene at the crossing. The API uses core-relative coordinates, so subtract `Vector2(2376, 2152)` from a canvas position to place an event in a margin. Use a Node2D root to receive the position before the event starts. The call returns the instance for handling its lifetime, and `event_added` informs listeners after the scene enters the tree.
