@@ -1,0 +1,711 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://street/diorama.gd" id="diorama"]
+[ext_resource type="Script" path="res://street/diorama_state.gd" id="state"]
+[ext_resource type="Script" path="res://street/environment/skyline.gd" id="sky"]
+[ext_resource type="Script" path="res://street/environment/street_surface.gd" id="ground"]
+[ext_resource type="Script" path="res://street/environment/facade_row.gd" id="row"]
+[ext_resource type="Script" path="res://street/environment/facade_spec.gd" id="spec"]
+[ext_resource type="Script" path="res://street/environment/street_prop.gd" id="prop"]
+[ext_resource type="PackedScene" path="res://street/actors/pedestrian.tscn" id="pedestrian"]
+[ext_resource type="Shader" path="res://street/environment/print_grain.gdshader" id="grain"]
+
+[sub_resource type="Resource" id="DioramaState"]
+resource_local_to_scene = true
+script = ExtResource("state")
+
+[sub_resource type="Resource" id="cafe"]
+script = ExtResource("spec")
+skin_key = &"cafe"
+position = Vector2(0, 572)
+size = Vector2(90, 204)
+wall = Color(0.7098, 0.4667, 0.3294, 1)
+trim = Color(0.9059, 0.7569, 0.5529, 1)
+roof = 3
+floors = 3
+bays = 3
+storefront = "CAFÉ LUZ"
+awning = true
+
+[sub_resource type="Resource" id="tailor"]
+script = ExtResource("spec")
+skin_key = &"tailor"
+position = Vector2(90, 572)
+size = Vector2(82, 168)
+wall = Color(0.4706, 0.5059, 0.4157, 1)
+trim = Color(0.7882, 0.7490, 0.5569, 1)
+roof = 1
+floors = 2
+bays = 2
+storefront = "SASTRERÍA"
+balconies = true
+
+[sub_resource type="Resource" id="hotel"]
+script = ExtResource("spec")
+skin_key = &"hotel"
+position = Vector2(172, 572)
+size = Vector2(100, 252)
+wall = Color(0.6706, 0.4118, 0.3333, 1)
+trim = Color(0.9255, 0.7804, 0.5961, 1)
+roof = 2
+floors = 4
+bays = 3
+storefront = "HOTEL NORTE"
+balconies = true
+
+[sub_resource type="Resource" id="books"]
+script = ExtResource("spec")
+skin_key = &"books"
+position = Vector2(272, 572)
+size = Vector2(94, 186)
+wall = Color(0.7373, 0.6431, 0.4627, 1)
+trim = Color(0.9137, 0.8078, 0.6353, 1)
+roof = 0
+floors = 2
+bays = 3
+storefront = "LIBRERÍA"
+awning = true
+
+[sub_resource type="Resource" id="bakery"]
+script = ExtResource("spec")
+skin_key = &"bakery"
+position = Vector2(366, 572)
+size = Vector2(108, 226)
+wall = Color(0.8157, 0.6392, 0.3882, 1)
+trim = Color(0.9412, 0.8314, 0.6157, 1)
+roof = 1
+floors = 3
+bays = 3
+storefront = "PANADERÍA"
+awning = true
+
+[sub_resource type="Resource" id="repair"]
+script = ExtResource("spec")
+skin_key = &"repair"
+position = Vector2(474, 572)
+size = Vector2(86, 147)
+wall = Color(0.4039, 0.4902, 0.4588, 1)
+trim = Color(0.7255, 0.7137, 0.5569, 1)
+roof = 4
+floors = 2
+bays = 2
+storefront = "TALLER"
+
+[sub_resource type="Resource" id="post"]
+script = ExtResource("spec")
+skin_key = &"post"
+position = Vector2(560, 572)
+size = Vector2(95, 207)
+wall = Color(0.6706, 0.5059, 0.3765, 1)
+trim = Color(0.8745, 0.7647, 0.5765, 1)
+roof = 0
+floors = 3
+bays = 3
+storefront = "CORREOS"
+
+[sub_resource type="Resource" id="theatre"]
+script = ExtResource("spec")
+skin_key = &"theatre"
+position = Vector2(655, 572)
+size = Vector2(102, 273)
+wall = Color(0.6588, 0.3686, 0.3020, 1)
+trim = Color(0.9451, 0.7804, 0.5765, 1)
+roof = 2
+floors = 4
+bays = 3
+storefront = "TEATRO"
+balconies = true
+
+[sub_resource type="Resource" id="pharmacy"]
+script = ExtResource("spec")
+skin_key = &"pharmacy"
+position = Vector2(757, 572)
+size = Vector2(95, 183)
+wall = Color(0.4588, 0.5529, 0.5059, 1)
+trim = Color(0.8157, 0.8000, 0.6196, 1)
+roof = 3
+floors = 2
+bays = 3
+storefront = "FARMACIA"
+awning = true
+
+[sub_resource type="Resource" id="bar"]
+script = ExtResource("spec")
+skin_key = &"bar"
+position = Vector2(852, 572)
+size = Vector2(88, 160)
+wall = Color(0.7176, 0.5725, 0.4118, 1)
+trim = Color(0.9137, 0.7843, 0.5804, 1)
+roof = 1
+floors = 2
+bays = 2
+storefront = "BAR DEL SOL"
+awning = true
+
+[sub_resource type="Resource" id="market"]
+script = ExtResource("spec")
+skin_key = &"market"
+position = Vector2(940, 572)
+size = Vector2(104, 222)
+wall = Color(0.7176, 0.5216, 0.3922, 1)
+trim = Color(0.9373, 0.8235, 0.6275, 1)
+roof = 0
+floors = 3
+bays = 3
+storefront = "MERCADO"
+awning = true
+balconies = true
+
+[sub_resource type="Resource" id="flowers"]
+script = ExtResource("spec")
+skin_key = &"flowers"
+position = Vector2(1044, 572)
+size = Vector2(89, 160)
+wall = Color(0.5412, 0.5608, 0.4627, 1)
+trim = Color(0.8196, 0.7608, 0.5843, 1)
+roof = 4
+floors = 2
+bays = 2
+storefront = "FLORES"
+awning = true
+
+[sub_resource type="Resource" id="printing"]
+script = ExtResource("spec")
+skin_key = &"printing"
+position = Vector2(1133, 572)
+size = Vector2(95, 233)
+wall = Color(0.6510, 0.4196, 0.3451, 1)
+trim = Color(0.8902, 0.7255, 0.5333, 1)
+roof = 3
+floors = 3
+bays = 3
+storefront = "IMPRENTA"
+
+[sub_resource type="Resource" id="grocer"]
+script = ExtResource("spec")
+skin_key = &"grocer"
+position = Vector2(1228, 572)
+size = Vector2(102, 177)
+wall = Color(0.7647, 0.6314, 0.3804, 1)
+trim = Color(0.9412, 0.8314, 0.6392, 1)
+roof = 1
+floors = 2
+bays = 3
+storefront = "ALMACÉN"
+awning = true
+
+[sub_resource type="Resource" id="workshop"]
+script = ExtResource("spec")
+skin_key = &"workshop"
+position = Vector2(1330, 572)
+size = Vector2(110, 215)
+wall = Color(0.4588, 0.5176, 0.4745, 1)
+trim = Color(0.8078, 0.7608, 0.6118, 1)
+roof = 2
+floors = 3
+bays = 3
+storefront = "MADERAS"
+balconies = true
+
+[sub_resource type="Curve2D" id="FarWalk"]
+bake_interval = 4.0
+_data = {
+"points": PackedVector2Array(-11.06, 0.36, 11.06, -0.36, -102, 597, -63.96, 1.17, 63.96, -1.17, 145, 596, -66.95, -0.26, 66.95, 0.26, 390, 588, -80.99, -0.52, 80.99, 0.52, 660, 598, -87.10, -0.00, 87.10, 0.00, 1013, 592, -67.21, -0.39, 67.21, 0.39, 1330, 598, -12.37, -0.37, 12.37, 0.37, 1530, 595, -0.00, -2.73, 0.00, 2.73, 1561, 605, 12.50, -0.30, -12.50, 0.30, 1530, 616, 72.41, 0.65, -72.41, -0.65, 1273, 612, 70.72, -0.00, -70.72, 0.00, 973, 611, 68.90, -0.13, -68.90, 0.13, 729, 612, 73.06, -0.26, -73.06, 0.26, 443, 612, 70.85, -0.26, -70.85, 0.26, 167, 614, 11.17, 0.34, -11.17, -0.34, -102, 614, -0.00, 2.21, 0.00, -2.21, -130, 605, -11.06, 0.36, 11.06, -0.36, -102, 597)
+}
+point_count = 17
+
+[sub_resource type="Curve2D" id="NearWalk"]
+bake_interval = 4.0
+_data = {
+"points": PackedVector2Array(-13.65, 1.12, 13.65, -1.12, -110, 790, -68.90, -0.78, 68.90, 0.78, 176, 784, -66.43, -0.00, 66.43, 0.00, 420, 796, -76.70, 1.17, 76.70, -1.17, 687, 784, -81.25, -0.13, 81.25, 0.13, 1010, 787, -69.29, 0.26, 69.29, -0.26, 1312, 785, -16.69, -1.49, 16.69, 1.49, 1543, 785, -0.00, -6.11, 0.00, 6.11, 1580, 809, 16.51, -1.20, -16.51, 1.20, 1543, 832, 69.29, 0.65, -69.29, -0.65, 1250, 833, 63.70, -0.26, -63.70, 0.26, 1010, 827, 66.17, 0.26, -66.17, -0.26, 760, 835, 67.73, 0.39, -67.73, -0.39, 501, 825, 79.43, -0.52, -79.43, 0.52, 239, 832, 13.47, 0.78, -13.47, -0.78, -110, 829, -0.00, 5.07, 0.00, -5.07, -140, 810, -13.65, 1.12, 13.65, -1.12, -110, 790)
+}
+point_count = 17
+
+[sub_resource type="Curve2D" id="Crossing"]
+bake_interval = 4.0
+_data = {
+"points": PackedVector2Array(-10.81, 0.19, 10.81, -0.19, -95, 606, -94.38, 0.52, 94.38, -0.52, 276, 604, -68.78, -0.00, 68.78, 0.00, 631, 602, -15.23, -1.04, 15.23, 1.04, 812, 604, -7.02, -11.57, 7.02, 11.57, 850, 617, -3.12, -17.94, 3.12, 17.94, 866, 693, -7.54, -14.43, 7.54, 14.43, 874, 755, -26.34, -3.70, 26.34, 3.70, 924, 804, -78.78, -0.26, 78.78, 0.26, 1230, 805, -12.41, -0.53, 12.41, 0.53, 1530, 806, -0.00, -2.73, 0.00, 2.73, 1560, 819, 11.80, -0.18, -11.80, 0.18, 1530, 827, 75.01, 0.91, -75.01, -0.91, 1231, 824, 19.99, 2.59, -19.99, -2.59, 953, 820, 6.50, 10.01, -6.50, -10.01, 915, 783, 2.47, 13.91, -2.47, -13.91, 903, 743, 1.56, 15.34, -1.56, -15.34, 896, 676, 5.85, 8.32, -5.85, -8.32, 891, 625, 15.97, 0.70, -15.97, -0.70, 851, 612, 66.43, -0.91, -66.43, 0.91, 662, 615, 98.41, -0.39, -98.41, 0.39, 340, 619, 10.97, 0.19, -10.97, -0.19, -95, 618, -0.00, 1.56, 0.00, -1.56, -123, 611, -10.81, 0.19, 10.81, -0.19, -95, 606)
+}
+point_count = 24
+
+[sub_resource type="ShaderMaterial" id="PrintGrain"]
+resource_local_to_scene = true
+shader = ExtResource("grain")
+
+[node name="StreetDiorama" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("diorama")
+state = SubResource("DioramaState")
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Frame" type="SubViewport" parent="."]
+handle_input_locally = false
+gui_disable_input = true
+canvas_item_default_texture_filter = 1
+size = Vector2i(1440, 900)
+render_target_update_mode = 4
+
+[node name="Stage" type="Node2D" parent="Frame"]
+
+[node name="Sky" type="Node2D" parent="Frame/Stage"]
+script = ExtResource("sky")
+
+[node name="Street" type="Node2D" parent="Frame/Stage"]
+script = ExtResource("ground")
+
+[node name="Buildings" type="Node2D" parent="Frame/Stage"]
+script = ExtResource("row")
+facades = Array[ExtResource("spec")]([SubResource("cafe"), SubResource("tailor"), SubResource("hotel"), SubResource("books"), SubResource("bakery"), SubResource("repair"), SubResource("post"), SubResource("theatre"), SubResource("pharmacy"), SubResource("bar"), SubResource("market"), SubResource("flowers"), SubResource("printing"), SubResource("grocer"), SubResource("workshop")])
+
+[node name="Routes" type="Node2D" parent="Frame/Stage"]
+
+[node name="FarWalk" type="Path2D" parent="Frame/Stage/Routes"]
+curve = SubResource("FarWalk")
+
+[node name="NearWalk" type="Path2D" parent="Frame/Stage/Routes"]
+curve = SubResource("NearWalk")
+
+[node name="Crossing" type="Path2D" parent="Frame/Stage/Routes"]
+curve = SubResource("Crossing")
+
+[node name="Depth" type="Node2D" parent="Frame/Stage"]
+y_sort_enabled = true
+
+[node name="Vehicles" type="Node2D" parent="Frame/Stage/Depth"]
+y_sort_enabled = true
+
+[node name="Furniture" type="Node2D" parent="Frame/Stage/Depth"]
+y_sort_enabled = true
+
+[node name="CafeBoard" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(67, 590)
+scale = Vector2(1, 1)
+script = ExtResource("prop")
+kind = 5
+
+[node name="TailorLamp" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(155, 617)
+scale = Vector2(0.84, 0.84)
+script = ExtResource("prop")
+kind = 1
+
+[node name="HotelTree" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(287, 611)
+scale = Vector2(0.55, 0.55)
+script = ExtResource("prop")
+kind = 0
+variant = 1
+
+[node name="BakeryBoard" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(407, 593)
+scale = Vector2(0.82, 0.82)
+script = ExtResource("prop")
+kind = 5
+
+[node name="WorkshopBike" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(527, 597)
+scale = Vector2(0.81, 0.81)
+script = ExtResource("prop")
+kind = 3
+
+[node name="PostLamp" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(602, 618)
+scale = Vector2(0.86, 0.86)
+script = ExtResource("prop")
+kind = 1
+
+[node name="PostNews" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(650, 590)
+scale = Vector2(0.9, 0.9)
+script = ExtResource("prop")
+kind = 4
+
+[node name="TheatreBench" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(720, 587)
+scale = Vector2(0.73, 0.73)
+script = ExtResource("prop")
+kind = 2
+
+[node name="CrossingLamp" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(816, 617)
+scale = Vector2(0.86, 0.86)
+script = ExtResource("prop")
+kind = 1
+
+[node name="MarketTree" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1029, 611)
+scale = Vector2(0.51, 0.51)
+script = ExtResource("prop")
+kind = 0
+variant = 2
+
+[node name="FlowerBoard" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1110, 591)
+scale = Vector2(0.8, 0.8)
+script = ExtResource("prop")
+kind = 5
+
+[node name="PrintingLamp" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1147, 616)
+scale = Vector2(0.87, 0.87)
+script = ExtResource("prop")
+kind = 1
+
+[node name="GroceryBike" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1294, 599)
+scale = Vector2(0.86, 0.86)
+script = ExtResource("prop")
+kind = 3
+
+[node name="EndTree" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1389, 610)
+scale = Vector2(0.6, 0.6)
+script = ExtResource("prop")
+kind = 0
+variant = 3
+
+[node name="WestTree" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(79, 862)
+scale = Vector2(0.99, 0.99)
+script = ExtResource("prop")
+kind = 0
+
+[node name="WestBench" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(199, 852)
+scale = Vector2(1.13, 1.13)
+script = ExtResource("prop")
+kind = 2
+
+[node name="NearLamp" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(328, 774)
+scale = Vector2(0.92, 0.92)
+script = ExtResource("prop")
+kind = 1
+
+[node name="CenterBench" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(608, 869)
+scale = Vector2(1.2, 1.2)
+script = ExtResource("prop")
+kind = 2
+
+[node name="CenterTree" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(551, 875)
+scale = Vector2(0.77, 0.77)
+script = ExtResource("prop")
+kind = 0
+variant = 2
+
+[node name="CornerLamp" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(940, 775)
+scale = Vector2(0.93, 0.93)
+script = ExtResource("prop")
+kind = 1
+
+[node name="EastBench" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1193, 859)
+scale = Vector2(1.08, 1.08)
+script = ExtResource("prop")
+kind = 2
+
+[node name="NearBike" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1117, 849)
+scale = Vector2(1.04, 1.04)
+script = ExtResource("prop")
+kind = 3
+
+[node name="EastTree" type="Node2D" parent="Frame/Stage/Depth/Furniture"]
+position = Vector2(1364, 867)
+scale = Vector2(1.07, 1.07)
+script = ExtResource("prop")
+kind = 0
+variant = 3
+
+[node name="Pedestrians" type="Node2D" parent="Frame/Stage/Depth"]
+y_sort_enabled = true
+
+[node name="Walker01" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.800, 0.800)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.022
+speed = 46.0
+outfit = Color(0.6588, 0.3059, 0.2353, 1)
+complexion = Color(0.6745, 0.4392, 0.3216, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 0
+
+[node name="Walker02" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.842, 0.842)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.063
+speed = 39.0
+outfit = Color(0.2824, 0.3647, 0.4078, 1)
+complexion = Color(0.8667, 0.6784, 0.5216, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 1
+
+[node name="Walker03" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.884, 0.884)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.104
+speed = 44.0
+outfit = Color(0.5333, 0.3608, 0.4353, 1)
+complexion = Color(0.5020, 0.3451, 0.2588, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 2
+
+[node name="Walker04" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.926, 0.926)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.168
+speed = 38.0
+outfit = Color(0.8784, 0.7725, 0.6235, 1)
+complexion = Color(0.7412, 0.5373, 0.4078, 1)
+trousers = Color(0.3373, 0.3294, 0.2745, 1)
+accessory = 3
+
+[node name="Walker05" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.800, 0.800)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.205
+speed = 47.0
+outfit = Color(0.3608, 0.4627, 0.5098, 1)
+complexion = Color(0.3961, 0.2824, 0.2157, 1)
+trousers = Color(0.3373, 0.3294, 0.2745, 1)
+accessory = 0
+
+[node name="Walker06" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.842, 0.842)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.245
+speed = 45.0
+outfit = Color(0.5686, 0.3686, 0.2706, 1)
+complexion = Color(0.8941, 0.7333, 0.5686, 1)
+trousers = Color(0.3373, 0.3294, 0.2745, 1)
+accessory = 1
+
+[node name="Walker07" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.884, 0.884)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.291
+speed = 39.0
+outfit = Color(0.7451, 0.4667, 0.3804, 1)
+complexion = Color(0.6745, 0.4392, 0.3216, 1)
+trousers = Color(0.3020, 0.3176, 0.3098, 1)
+accessory = 2
+
+[node name="Walker08" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.926, 0.926)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.35
+speed = 43.0
+outfit = Color(0.3922, 0.4824, 0.3843, 1)
+complexion = Color(0.8667, 0.6784, 0.5216, 1)
+trousers = Color(0.3020, 0.3176, 0.3098, 1)
+accessory = 3
+
+[node name="Walker09" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.800, 0.800)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.419
+speed = 49.0
+outfit = Color(0.7608, 0.5961, 0.3255, 1)
+complexion = Color(0.5020, 0.3451, 0.2588, 1)
+trousers = Color(0.3020, 0.3176, 0.3098, 1)
+accessory = 0
+
+[node name="Walker10" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.842, 0.842)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.485
+speed = 42.0
+outfit = Color(0.6588, 0.3059, 0.2353, 1)
+complexion = Color(0.7412, 0.5373, 0.4078, 1)
+trousers = Color(0.2824, 0.2353, 0.2157, 1)
+accessory = 1
+
+[node name="Walker11" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.884, 0.884)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.544
+speed = 39.0
+outfit = Color(0.2824, 0.3647, 0.4078, 1)
+complexion = Color(0.3961, 0.2824, 0.2157, 1)
+trousers = Color(0.2824, 0.2353, 0.2157, 1)
+accessory = 2
+
+[node name="Walker12" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.926, 0.926)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.613
+speed = 46.0
+outfit = Color(0.5333, 0.3608, 0.4353, 1)
+complexion = Color(0.8941, 0.7333, 0.5686, 1)
+trousers = Color(0.2824, 0.2353, 0.2157, 1)
+accessory = 3
+
+[node name="Walker13" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.800, 0.800)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.691
+speed = 38.0
+outfit = Color(0.8784, 0.7725, 0.6235, 1)
+complexion = Color(0.6745, 0.4392, 0.3216, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 0
+
+[node name="Walker14" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.842, 0.842)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.743
+speed = 48.0
+outfit = Color(0.3608, 0.4627, 0.5098, 1)
+complexion = Color(0.8667, 0.6784, 0.5216, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 1
+
+[node name="Walker15" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.884, 0.884)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.834
+speed = 44.0
+outfit = Color(0.5686, 0.3686, 0.2706, 1)
+complexion = Color(0.5020, 0.3451, 0.2588, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 2
+
+[node name="Walker16" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.926, 0.926)
+route = NodePath("../../../Routes/FarWalk")
+initial_progress = 0.926
+speed = 40.0
+outfit = Color(0.7451, 0.4667, 0.3804, 1)
+complexion = Color(0.7412, 0.5373, 0.4078, 1)
+trousers = Color(0.3373, 0.3294, 0.2745, 1)
+accessory = 3
+
+[node name="Walker17" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.940, 0.940)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.082
+speed = 39.0
+outfit = Color(0.3922, 0.4824, 0.3843, 1)
+complexion = Color(0.3961, 0.2824, 0.2157, 1)
+trousers = Color(0.3373, 0.3294, 0.2745, 1)
+accessory = 0
+
+[node name="Walker18" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.978, 0.978)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.178
+speed = 47.0
+outfit = Color(0.7608, 0.5961, 0.3255, 1)
+complexion = Color(0.8941, 0.7333, 0.5686, 1)
+trousers = Color(0.3373, 0.3294, 0.2745, 1)
+accessory = 1
+
+[node name="Walker19" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(1.016, 1.016)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.238
+speed = 42.0
+outfit = Color(0.6588, 0.3059, 0.2353, 1)
+complexion = Color(0.6745, 0.4392, 0.3216, 1)
+trousers = Color(0.3020, 0.3176, 0.3098, 1)
+accessory = 2
+
+[node name="Walker20" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(1.054, 1.054)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.34
+speed = 48.0
+outfit = Color(0.2824, 0.3647, 0.4078, 1)
+complexion = Color(0.8667, 0.6784, 0.5216, 1)
+trousers = Color(0.3020, 0.3176, 0.3098, 1)
+accessory = 3
+
+[node name="Walker21" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.940, 0.940)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.397
+speed = 43.0
+outfit = Color(0.5333, 0.3608, 0.4353, 1)
+complexion = Color(0.5020, 0.3451, 0.2588, 1)
+trousers = Color(0.3020, 0.3176, 0.3098, 1)
+accessory = 0
+
+[node name="Walker22" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.978, 0.978)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.604
+speed = 45.0
+outfit = Color(0.8784, 0.7725, 0.6235, 1)
+complexion = Color(0.7412, 0.5373, 0.4078, 1)
+trousers = Color(0.2824, 0.2353, 0.2157, 1)
+accessory = 1
+
+[node name="Walker23" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(1.016, 1.016)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.753
+speed = 43.0
+outfit = Color(0.3608, 0.4627, 0.5098, 1)
+complexion = Color(0.3961, 0.2824, 0.2157, 1)
+trousers = Color(0.2824, 0.2353, 0.2157, 1)
+accessory = 2
+
+[node name="Walker24" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(1.054, 1.054)
+route = NodePath("../../../Routes/NearWalk")
+initial_progress = 0.868
+speed = 38.0
+outfit = Color(0.5686, 0.3686, 0.2706, 1)
+complexion = Color(0.8941, 0.7333, 0.5686, 1)
+trousers = Color(0.2824, 0.2353, 0.2157, 1)
+accessory = 3
+
+[node name="Walker25" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.940, 0.940)
+route = NodePath("../../../Routes/Crossing")
+initial_progress = 0.267
+speed = 45.0
+outfit = Color(0.7451, 0.4667, 0.3804, 1)
+complexion = Color(0.6745, 0.4392, 0.3216, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 0
+
+[node name="Walker26" parent="Frame/Stage/Depth/Pedestrians" node_paths=PackedStringArray("route") instance=ExtResource("pedestrian")]
+scale = Vector2(0.978, 0.978)
+route = NodePath("../../../Routes/Crossing")
+initial_progress = 0.707
+speed = 40.0
+outfit = Color(0.3922, 0.4824, 0.3843, 1)
+complexion = Color(0.8667, 0.6784, 0.5216, 1)
+trousers = Color(0.2196, 0.2667, 0.2863, 1)
+accessory = 1
+
+[node name="Events" type="Node2D" parent="Frame/Stage"]
+
+[node name="Overlay" type="Sprite2D" parent="Frame/Stage/Events"]
+centered = false
+
+[node name="Finish" type="ColorRect" parent="Frame/Stage"]
+material = SubResource("PrintGrain")
+offset_right = 1440.0
+offset_bottom = 900.0
+mouse_filter = 2
