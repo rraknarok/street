@@ -1,0 +1,1 @@
+# Diorama — Simulación dramatúrgica
